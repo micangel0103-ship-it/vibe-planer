@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Summer Study Planner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="summer-decoration decoration-left">🌴</div>
+  <div class="summer-decoration decoration-right">🍉</div>
+
+  <header class="app-header">
+    <p class="eyebrow">Pastel Green Summer Edition</p>
+    <h1>🌴 Summer Study Planner 🍉</h1>
+    <p id="todayDate" class="today-date"></p>
+  </header>
+
+  <main class="app-layout">
+    <section class="card timer-card">
+      <div class="section-title-row">
+        <div>
+          <p class="section-kicker">Focus</p>
+          <h2>포모도로 타이머</h2>
+        </div>
+        <span class="summer-badge">🏖️ 집중 모드</span>
+      </div>
+
+      <div class="timer-display" id="timerDisplay">25:00</div>
+      <p class="timer-mode" id="timerMode">현재 모드: 집중 시간</p>
+      <p class="pomodoro-count" id="pomodoroCount">완료한 포모도로: 0회</p>
+
+      <div class="timer-settings">
+        <label>
+          집중
+          <input id="focusMinutes" type="number" min="1" max="180" value="25" />
+          분
+        </label>
+        <label>
+          짧은 휴식
+          <input id="shortBreakMinutes" type="number" min="1" max="60" value="5" />
+          분
+        </label>
+        <label>
+          긴 휴식
+          <input id="longBreakMinutes" type="number" min="1" max="90" value="15" />
+          분
+        </label>
+      </div>
+
+      <div class="button-group">
+        <button id="startTimerBtn" class="primary-btn">시작</button>
+        <button id="pauseTimerBtn">일시정지</button>
+        <button id="resetTimerBtn">초기화</button>
+      </div>
+    </section>
+
+    <section class="card goal-card">
+      <div class="section-title-row">
+        <div>
+          <p class="section-kicker">Today</p>
+          <h2>오늘의 학습 목표</h2>
+        </div>
+        <span class="summer-badge">☀️ 목표</span>
+      </div>
+      <textarea id="dailyGoal" placeholder="오늘 공부할 목표를 적어보세요."></textarea>
+      <button id="saveGoalBtn" class="primary-btn full-width">목표 저장</button>
+      <p class="hint">저장한 목표는 브라우저에 자동 보관됩니다.</p>
+    </section>
+
+    <section class="card notes-card wide-card">
+      <div class="section-title-row">
+        <div>
+          <p class="section-kicker">Notes</p>
+          <h2>학습 노트 및 메모</h2>
+        </div>
+        <span class="summer-badge">📚 기록</span>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="노트 종류 선택">
+        <button class="tab-btn active" data-tab="memoPanel">일반 메모</button>
+        <button class="tab-btn" data-tab="codePanel">코드 노트</button>
+        <button class="tab-btn" data-tab="markdownPanel">마크다운 노트</button>
+      </div>
+
+      <div id="memoPanel" class="tab-panel active">
+        <div class="form-grid">
+          <input id="memoTitle" type="text" placeholder="메모 제목" />
+          <textarea id="memoContent" placeholder="오늘 배운 내용, 헷갈린 개념, 복습할 내용 등을 적어보세요."></textarea>
+          <button id="addMemoBtn" class="primary-btn">메모 저장</button>
+        </div>
+        <div id="memoList" class="item-list"></div>
+      </div>
+
+      <div id="codePanel" class="tab-panel">
+        <div class="form-grid">
+          <input id="codeTitle" type="text" placeholder="코드 노트 제목" />
+          <select id="codeLanguage">
+            <option value="HTML">HTML</option>
+            <option value="CSS">CSS</option>
+            <option value="JavaScript">JavaScript</option>
+            <option value="Python">Python</option>
+            <option value="Java">Java</option>
+            <option value="기타">기타</option>
+          </select>
+          <textarea id="codeContent" class="code-input" placeholder="코드를 입력하세요."></textarea>
+          <button id="addCodeBtn" class="primary-btn">코드 저장</button>
+        </div>
+        <div id="codeList" class="item-list"></div>
+      </div>
+
+      <div id="markdownPanel" class="tab-panel">
+        <div class="markdown-layout">
+          <div>
+            <input id="markdownTitle" type="text" placeholder="마크다운 노트 제목" />
+            <textarea id="markdownContent" class="markdown-input" placeholder="# 오늘의 학습\n- 배운 내용\n- 복습할 내용\n\n**중요한 내용**"></textarea>
+            <button id="addMarkdownBtn" class="primary-btn full-width">마크다운 저장</button>
+          </div>
+          <div class="markdown-preview-wrap">
+            <h3>미리보기</h3>
+            <div id="markdownPreview" class="markdown-preview"></div>
+          </div>
+        </div>
+        <div id="markdownList" class="item-list"></div>
+      </div>
+    </section>
+
+    <section class="card gallery-card wide-card">
+      <div class="section-title-row">
+        <div>
+          <p class="section-kicker">Gallery</p>
+          <h2>이미지 첨부 갤러리</h2>
+        </div>
+        <span class="summer-badge">🖼️ 자료</span>
+      </div>
+
+      <div class="gallery-form">
+        <input id="imageTitle" type="text" placeholder="이미지 제목" />
+        <input id="imageInput" type="file" accept="image/*" />
+        <button id="addImageBtn" class="primary-btn">이미지 추가</button>
+      </div>
+      <p class="hint">이미지는 Base64 형태로 저장됩니다. 너무 큰 이미지는 저장 공간을 많이 사용할 수 있습니다.</p>
+      <div id="galleryList" class="gallery-grid"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>🌊 Study calmly, grow steadily. 🌿</p>
+  </footer>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
